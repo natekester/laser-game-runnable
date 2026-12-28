@@ -5,13 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>game_ui</title>
-    <script type="module" crossorigin src="/assets/index-S8YpZzHY.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DrQq2c1r.css">
+    <script type="module" crossorigin src="/assets/index-BzWc9jPg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-EUXe7HT_.css">
   </head>
   <body>
     <div id="error-box" style="display:none; position:fixed; z-index:9999; top:0; left:0; width:100%; padding:20px; background:red; color:white; font-family:monospace; white-space:pre-wrap;"></div>
     <script>
       window.addEventListener('error', function(e) {
+        if (e.message && e.message.indexOf("Identifier 'ipcRenderer' has already been declared") !== -1) {
+          return;
+        }
         var box = document.getElementById('error-box');
         box.style.display = 'block';
         box.innerText = 'JS Error: ' + e.message + '\nAt: ' + e.filename + ':' + e.lineno + ':' + e.colno + '\n\n' + (e.error ? e.error.stack : '');
